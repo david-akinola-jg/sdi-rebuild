@@ -9,5 +9,17 @@ frGenerate.addEventListener("click", function () {
     const frOutput = document.getElementById("fr-output");
     console.log(frOutput.value);
 
-    frOutput.value = frUrl.value;
+    const parsedUrl = new URL(frUrl.value);
+    console.log(parsedUrl.pathname);
+
+    const parts = parsedUrl.pathname.split("/");
+    console.log(parts);
+
+    const pageType = parts[1];
+    console.log(pageType);
+
+    const shortName = parts[2];
+    console.log(shortName);
+
+    frOutput.value = pageType + "/" + shortName;
 });
