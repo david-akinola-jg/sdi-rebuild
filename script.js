@@ -11,6 +11,11 @@ frGenerate.addEventListener("click", function () {
 
     let rawUrl = frUrl.value.trim();
 
+    if (rawUrl === "") {
+        frOutput.value = "Your page URL is required.";
+        return;
+    }
+
     if (rawUrl.startsWith("http") === false) {
         rawUrl = "https://" + rawUrl;
     }
@@ -34,6 +39,11 @@ frGenerate.addEventListener("click", function () {
 
     const shortName = parts[2];
     console.log(shortName);
+
+    if (!shortName) {
+        frOutput.value = "Please enter the full page URL, including the page name";
+        return;
+    }
 
     frOutput.value = pageType + "/" + shortName;
 });
