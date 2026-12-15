@@ -93,13 +93,10 @@ frCopy.addEventListener("click", function () {
         return;
     }
     navigator.clipboard.writeText(frOutput.value).then(function () {
-        frCopy.textContent = "Copied!"
+        frCopy.textContent = "Copied!";
         setTimeout(function () {
             frCopy.textContent = "Copy";
         }, 2000);
-    })
-    navigator.clipboard.writeText(frOutput.value).then(function () {
-        // ...Copied! + setTimeout...
     }).catch(function () {
         alert("Couldn't copy. Please select the link and copy it manually.");
     });
