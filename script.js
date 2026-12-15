@@ -45,7 +45,7 @@ frGenerate.addEventListener("click", function () {
     }
 
     // TEMPORARY: bigpapathon's page ID.
-    // The API will lookup will replace this.
+    // The API lookup will replace this.
     const pageId = "18470990";
 
     const amountText = document.getElementById("fr-amount").value;
@@ -88,9 +88,19 @@ frGenerate.addEventListener("click", function () {
 });
 
 frCopy.addEventListener("click", function () {
-    if (frOutput.value === "") {
-        alert("Generate a link first");
+    if (frOutput.value.startsWith("https://link.justgiving.com/") === false) {
+        alert("Generate a valid link first");
         return;
     }
-    console.log("Copy clicked");
+    navigator.clipboard.writeText(frOutput.value).then(function () {
+        frCopy.textContent = "Copied!"
+        setTimeout(function () {
+            frCopy.textContent = "Copy";
+        }, 2000);
+    })
+    navigator.clipboard.writeText(frOutput.value).then(function () {
+        // ...Copied! + setTimeout...
+    }).catch(function () {
+        alert("Couldn't copy. Please select the link and copy it manually.");
+    });
 });
