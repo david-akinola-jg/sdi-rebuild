@@ -45,5 +45,46 @@ frGenerate.addEventListener("click", function () {
         return;
     }
 
-    frOutput.value = pageType + "/" + shortName;
+    // TEMPORARY: bigpapathon's page ID.
+    // The API will lookup will replace this.
+    const pageId = "18470990"
+
+    const amountText = document.getElementById("fr-amount").value;
+
+    if (amountText === "") {
+        frOutput.value = "Please choose a donation amount.";
+        return;
+    }
+    
+    const amount = Number(amountText).toFixed(2);
+    console.log(amount);
+
+    const currency = document.getElementById("fr-currency").value;
+
+    const reference = document.getElementById("fr-reference").value.trim();
+
+    if (reference === "") {
+        frOutput.value = "Please enter a donation reference.";
+        return;
+    }
+
+    let link = `https://link.justgiving.com/v1/fundraisingpage/donate/pageId/${pageId}`;
+    link += `?amount=${amount}`;
+    link += `&currency=${currency}`;
+    link += `&reference=${encodeURIComponent(reference)}`;
+
+    const exitUrl = document.getElementById("fr-exit-url").value.trim();
+
+    if (exitUrl !== "") {
+        link += `&exitUrl=${encodeURIComponent(exitUrl)}`;
+    }
+
+    const message = document.getElementById("fr-message").value.trim();
+
+    if (message !== "") {
+        link += `&message=${encodeURIComponent(message)}`;
+    }
+
+    frOutput.value = link;
+
 });
