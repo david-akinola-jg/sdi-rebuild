@@ -1,13 +1,12 @@
 console.log("script.js is connected");
 
 const frGenerate = document.getElementById("fr-generate");
+const frCopy = document.getElementById("fr-copy");
+const frOutput = document.getElementById("fr-output");
 
 frGenerate.addEventListener("click", function () {
     const frUrl = document.getElementById("fr-url");
     console.log(frUrl.value);
-
-    const frOutput = document.getElementById("fr-output");
-    console.log(frOutput.value);
 
     let rawUrl = frUrl.value.trim();
 
@@ -19,7 +18,7 @@ frGenerate.addEventListener("click", function () {
     if (rawUrl.startsWith("http") === false) {
         rawUrl = "https://" + rawUrl;
     }
-    
+
     const parsedUrl = new URL(rawUrl);
     if (parsedUrl.hostname.endsWith("justgiving.com") === false) {
         frOutput.value = "Please enter a JustGiving page URL";
@@ -47,7 +46,7 @@ frGenerate.addEventListener("click", function () {
 
     // TEMPORARY: bigpapathon's page ID.
     // The API will lookup will replace this.
-    const pageId = "18470990"
+    const pageId = "18470990";
 
     const amountText = document.getElementById("fr-amount").value;
 
@@ -55,7 +54,7 @@ frGenerate.addEventListener("click", function () {
         frOutput.value = "Please choose a donation amount.";
         return;
     }
-    
+
     const amount = Number(amountText).toFixed(2);
     console.log(amount);
 
@@ -86,5 +85,12 @@ frGenerate.addEventListener("click", function () {
     }
 
     frOutput.value = link;
+});
 
+frCopy.addEventListener("click", function () {
+    if (frOutput.value === "") {
+        alert("Generate a link first");
+        return;
+    }
+    console.log("Copy clicked");
 });
