@@ -54,6 +54,99 @@
             </div>
         </form>
     </section>
+
+    <section>
+        <h2>For charities</h2>
+        <form id="ch-form">
+            <div>
+                <label for="ch-search">Search for a charity*</label>
+                <input type="text" id="ch-search" placeholder="Start typing a charity name" required>
+                <ul id="ch-results"></ul>
+                <input type="hidden" id="ch-charity-id">
+            </div>
+            <div>
+                <label for="ch-currency">Currency*</label>
+                <select id="ch-currency" required>
+                    <option value="GBP">GBP</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="CAD">CAD</option>
+                    <option value="AUD">AUD</option>
+                </select>
+            </div>
+            <div>
+                <label for="ch-amount">Choose a donation amount*</label>
+                <input type="number" id="ch-amount" min="1" step="0.01" required>
+            </div>
+            <div>
+                <label for="ch-message">Enter a message to appear alongside the donation</label>
+                <textarea id="ch-message" maxlength="200"></textarea>
+            </div>
+            <div>
+                <label for="ch-exit-url">Set the exit URL</label>
+                <input type="url" id="ch-exit-url" placeholder="e.g. https://www.mywebsite.com/thankyou">
+            </div>
+            <div>
+                <label for="ch-reference">Set a donation reference*</label>
+                <input type="text" id="ch-reference" maxlength="8" placeholder="e.g. JG90210" required>
+            </div>
+            <div>
+                <button type="button" id="ch-generate">Generate your link</button>
+                <button type="reset">Clear all fields, start again</button>
+            </div>
+            <div>
+                <label for="ch-output">Your donation link</label>
+                <input type="text" id="ch-output" readonly>
+                <button type="button" id="ch-copy">Copy</button>
+            </div>
+        </form>
+    </section>
+
+    <section>
+        <h2>For campaigns</h2>
+        <form id="cp-form">
+            <div>
+                <label for="cp-url">Enter your campaign URL*</label>
+                <input type="url" id="cp-url" placeholder="https://www.justgiving.com/campaign/..." required>
+            </div>
+            <div>
+                <label for="cp-currency">Currency*</label>
+                <select id="cp-currency" required>
+                    <option value="GBP">GBP</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="CAD">CAD</option>
+                    <option value="AUD">AUD</option>
+                </select>
+            </div>
+            <div>
+                <label for="cp-amount">Choose a donation amount*</label>
+                <input type="number" id="cp-amount" min="1" step="0.01" required>
+            </div>
+            <div>
+                <label for="cp-message">Enter a message to appear alongside the donation</label>
+                <textarea id="cp-message" maxlength="200"></textarea>
+            </div>
+            <div>
+                <label for="cp-exit-url">Set the exit URL</label>
+                <input type="url" id="cp-exit-url" placeholder="e.g. https://www.mywebsite.com/thankyou">
+            </div>
+            <div>
+                <label for="cp-reference">Set a donation reference*</label>
+                <input type="text" id="cp-reference" maxlength="8" placeholder="e.g. JG90210" required>
+            </div>
+            <div>
+                <button type="button" id="cp-generate">Generate your link</button>
+                <button type="reset">Clear all fields, start again</button>
+            </div>
+            <div>
+                <label for="cp-output">Your donation link</label>
+                <input type="text" id="cp-output" readonly>
+                <button type="button" id="cp-copy">Copy</button>
+            </div>
+        </form>
+    </section>
+
 </body>
 
 </html>
