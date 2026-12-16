@@ -4,7 +4,9 @@ const frGenerate = document.getElementById("fr-generate");
 const frCopy = document.getElementById("fr-copy");
 const frOutput = document.getElementById("fr-output");
 
-frGenerate.addEventListener("click", function () {
+const WORKER_URL = "https://sdi-lookup.david-akinola.workers.dev/";
+
+frGenerate.addEventListener("click", async function () {
     const frUrl = document.getElementById("fr-url");
     console.log(frUrl.value);
 
@@ -43,6 +45,9 @@ frGenerate.addEventListener("click", function () {
         frOutput.value = "Please enter the full page URL, including the page name";
         return;
     }
+
+    const lookupUrl = `${WORKER_URL}?type=${pageType}&shortName=${encodeURIComponent(shortName)}`;
+    console.log(lookupUrl);
 
     // TEMPORARY: howard-stocking's page ID.
     // The API lookup will replace this.
