@@ -1,5 +1,16 @@
+:root {
+    --color-brand: rgb(122, 4, 221);
+    --color-text: rgb(37, 43, 51);
+    --color-bg: rgb(255, 255, 255);
+    --color-button: rgb(22, 103, 217);
+    --color-button-text: rgb(255, 255, 255);
+    --font-main: Inter, Arial, sans-serif;
+}
+
 body {
-    font-family: system-ui, Arial, sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    font-family: var(--font-main);
     max-width: 600px;
     margin: 0 auto;
     padding: 16px;
