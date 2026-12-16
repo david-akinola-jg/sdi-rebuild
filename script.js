@@ -58,7 +58,7 @@ frGenerate.addEventListener("click", async function () {
         return;
     }
 
-    const pageId = "data.pageId";
+    const pageId = data.pageId;
 
     const amountText = document.getElementById("fr-amount").value;
 
