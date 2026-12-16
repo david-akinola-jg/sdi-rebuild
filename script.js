@@ -46,6 +46,25 @@ frGenerate.addEventListener("click", async function () {
         return;
     }
 
+    const amountText = document.getElementById("fr-amount").value;
+
+    if (amountText === "") {
+        frOutput.value = "Please choose a donation amount.";
+        return;
+    }
+
+    const amount = Number(amountText).toFixed(2);
+    console.log(amount);
+
+    const currency = document.getElementById("fr-currency").value;
+
+    const reference = document.getElementById("fr-reference").value.trim();
+
+    if (reference === "") {
+        frOutput.value = "Please enter a donation reference.";
+        return;
+    }
+
     const lookupUrl = `${WORKER_URL}?type=${pageType}&shortName=${encodeURIComponent(shortName)}`;
     console.log(lookupUrl);
 
@@ -67,25 +86,6 @@ frGenerate.addEventListener("click", async function () {
     }
 
     const pageId = data.pageId;
-
-    const amountText = document.getElementById("fr-amount").value;
-
-    if (amountText === "") {
-        frOutput.value = "Please choose a donation amount.";
-        return;
-    }
-
-    const amount = Number(amountText).toFixed(2);
-    console.log(amount);
-
-    const currency = document.getElementById("fr-currency").value;
-
-    const reference = document.getElementById("fr-reference").value.trim();
-
-    if (reference === "") {
-        frOutput.value = "Please enter a donation reference.";
-        return;
-    }
 
     let link = `https://link.justgiving.com/v1/fundraisingpage/donate/pageId/${pageId}`;
     link += `?amount=${amount}`;
