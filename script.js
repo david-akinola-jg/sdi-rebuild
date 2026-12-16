@@ -49,6 +49,10 @@ frGenerate.addEventListener("click", async function () {
     const lookupUrl = `${WORKER_URL}?type=${pageType}&shortName=${encodeURIComponent(shortName)}`;
     console.log(lookupUrl);
 
+    const response = await fetch(lookupUrl);
+    const data = await response.json();
+    console.log(data);
+
     // TEMPORARY: howard-stocking's page ID.
     // The API lookup will replace this.
     const pageId = "18470990";
