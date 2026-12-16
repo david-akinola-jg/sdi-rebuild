@@ -44,7 +44,7 @@ frGenerate.addEventListener("click", function () {
         return;
     }
 
-    // TEMPORARY: bigpapathon's page ID.
+    // TEMPORARY: howard-stocking's page ID.
     // The API lookup will replace this.
     const pageId = "18470990";
 
