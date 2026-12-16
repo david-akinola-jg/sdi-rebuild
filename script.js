@@ -49,8 +49,16 @@ frGenerate.addEventListener("click", async function () {
     const lookupUrl = `${WORKER_URL}?type=${pageType}&shortName=${encodeURIComponent(shortName)}`;
     console.log(lookupUrl);
 
-    const response = await fetch(lookupUrl);
-    const data = await response.json();
+    frOutput.value = "Looking up page...";
+    let data;
+    try {
+        const response = await fetch(lookupUrl);
+        data = await response.json();
+    } catch (error) {
+        console.log(error);
+        frOutput.value = "Couldn't reach the lookup service. Please try again later.";
+        return;
+    }
     console.log(data);
 
     if (data.error) {
