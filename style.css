@@ -6,6 +6,7 @@
     --color-button-text: rgb(255, 255, 255);
     --color-border: #C9CDD2;
     --color-surface: #F4F4F6;
+    --color-muted: #5C6470;
     --font-main: Inter, Arial, sans-serif;
 }
 
@@ -20,7 +21,9 @@ body {
 }
 
 h1 {
-    color: var(--color-brand)
+    color: var(--color-brand);
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    line-height: 1.2;
 }
 
 label {
@@ -36,7 +39,7 @@ textarea {
     box-sizing: border-box;
     padding: 10px 12px;
     border: 1px solid var(--color-border);
-    border-radius: 8px;
+    border-radius: 4px;
     font: inherit;
 }
 
@@ -51,12 +54,12 @@ button {
     background-color: var(--color-button);
     color: var(--color-button-text);
     border: none;
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 10px 20px;
     margin-top: 16px;
     margin-right: 8px;
     font: inherit;
-    font-weight: 600;
+    font-weight: 400;
     cursor: pointer;
 }
 
@@ -72,4 +75,9 @@ button:hover {
 
 #fr-output {
     background-color: var(--color-surface)
+}
+
+.hint {
+    color: var(--color-muted);
+    font-size: 0.875rem;
 }
