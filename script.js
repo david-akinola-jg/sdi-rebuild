@@ -53,9 +53,12 @@ frGenerate.addEventListener("click", async function () {
     const data = await response.json();
     console.log(data);
 
-    // TEMPORARY: howard-stocking's page ID.
-    // The API lookup will replace this.
-    const pageId = "18470990";
+    if (data.error) {
+        frOutput.value = data.error;
+        return;
+    }
+
+    const pageId = "data.pageId";
 
     const amountText = document.getElementById("fr-amount").value;
 
