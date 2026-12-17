@@ -116,6 +116,10 @@ button:hover {
         flex-direction: column;
         align-items: flex-start;
     }
+
+    .hero-image {
+        display: none;
+    }
 }
 
 .hero-image {
@@ -146,7 +150,7 @@ button:hover {
 
 .lead {
     font-size: 1.25rem;
-    margin: 0;
+    margin: 0 0 20px;
 }
 
 section {
@@ -166,4 +170,22 @@ section h2 {
     color: var(--color-muted);
     font-size: 0.875rem;
     margin-top: 4px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.button {
+    display: inline-block;
+    background-color: var(--color-button);
+    color: var(--color-button-text);
+    text-decoration: none;
+    font-weight: 400;
+    padding: 10px 20px;
+    border-radius: 4px;
+}
+
+.button:hover {
+    filter: brightness(0.9);
 }
