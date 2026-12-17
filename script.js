@@ -3,6 +3,9 @@ console.log("script.js is connected");
 const frGenerate = document.getElementById("fr-generate");
 const frCopy = document.getElementById("fr-copy");
 const frOutput = document.getElementById("fr-output");
+const frMessage = document.getElementById("fr-message");
+const frMessageCount = document.getElementById("fr-message-count");
+const frForm = document.getElementById("fr-form");
 
 const WORKER_URL = "https://sdi-lookup.david-akinola.workers.dev/";
 
@@ -120,4 +123,13 @@ frCopy.addEventListener("click", function () {
     }).catch(function () {
         alert("Couldn't copy. Please select the link and copy it manually.");
     });
+});
+
+frMessage.addEventListener("input", function () {
+    const remaining = frMessage.maxLength - frMessage.value.length;
+    frMessageCount.textContent = remaining;
+});
+
+frForm.addEventListener("reset", function () {
+    frMessageCount.textContent = frMessage.maxLength;
 });

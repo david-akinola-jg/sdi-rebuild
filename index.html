@@ -18,7 +18,8 @@
             <div class="hero-text">
                 <p class="eyebrow"><span class="pill pill-green">Resources</span></p>
                 <h1>Simple Donation Integration</h1>
-                <p class="lead">Quickly and easily generate custom donation links for your JustGiving fundraising page.</p>
+                <p class="lead">Quickly and easily generate custom donation links for your JustGiving fundraising page.
+                </p>
                 <a href="#fr-form" class="button">Try it now</a>
             </div>
             <img class="hero-image" src="images\sdiheroimage.png" alt="Person holding a donation jar">
@@ -34,36 +35,46 @@
                     <label for="fr-url">Enter your page URL*</label>
                     <input type="url" id="fr-url" placeholder="https://www.justgiving.com/page/..." required>
                 </div>
-                <div>
-                    <label for="fr-currency">Currency*</label>
-                    <select id="fr-currency" required>
-                        <option value="GBP">GBP</option>
-                        <option value="USD">USD</option>
-                        <option value="EUR">EUR</option>
-                        <option value="CAD">CAD</option>
-                        <option value="AUD">AUD</option>
-                    </select>
+                <div class="field-row">
+                    <div class="field-currency">
+                        <label for="fr-currency">Currency*</label>
+                        <select id="fr-currency" required>
+                            <option value="GBP">GBP</option>
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="CAD">CAD</option>
+                            <option value="AUD">AUD</option>
+                        </select>
+                    </div>
+                    <div class="field-amount">
+                        <label for="fr-amount">Choose a donation amount*</label>
+                        <input type="number" id="fr-amount" min="1" step="0.01" required>
+                    </div>
                 </div>
-                <div>
-                    <label for="fr-amount">Choose a donation amount*</label>
-                    <input type="number" id="fr-amount" min="1" step="0.01" required>
-                </div>
+
                 <div>
                     <label for="fr-message">Enter a message to appear alongside the donation</label>
-                    <textarea id="fr-message" maxlength="200"></textarea>
+                    <div class="textarea-wrap">
+                        <textarea id="fr-message" maxlength="200" aria-describedby="fr-message-count" ...></textarea>
+                        <p id="fr-message-count" class="hint char-count">200</p>
+                    </div>
                 </div>
+
                 <div>
                     <label for="fr-exit-url">Set the exit URL</label>
                     <input type="url" id="fr-exit-url" placeholder="e.g. https://www.mywebsite.com/thankyou">
                 </div>
+
                 <div>
                     <label for="fr-reference">Set a donation reference*</label>
                     <input type="text" id="fr-reference" maxlength="8" placeholder="e.g. JG90210" required>
                 </div>
+
                 <div>
                     <button type="button" id="fr-generate">Generate your link</button>
                     <button type="reset" class="btn-secondary">Clear all fields</button>
                 </div>
+
                 <div>
                     <label for="fr-output">Your donation link</label>
                     <input type="text" id="fr-output" readonly>
