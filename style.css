@@ -110,21 +110,18 @@ button:hover {
     flex: 1;
 }
 
-.hero-image {
-    max-width: 45%;
-    height: auto;
-    border-radius: 12px;
-}
-
 @media (max-width: 800px) {
     .hero-inner {
         flex-direction: column;
         align-items: flex-start;
     }
+}
 
-    .hero-image {
-        max-width: 100%;
-    }
+.hero-image {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    border-radius: 12px;
 }
 
 .eyebrow {
