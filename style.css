@@ -21,10 +21,11 @@ body {
 
 h1 {
     color: var(--color-brand);
-    font-size: clamp(1.75rem, 5vw, 2.25rem);
-    font-weight: 700;
-    line-height: 1.2;
-    margin: 8px 0;
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 8px 0 16px;
 }
 
 label {
@@ -91,7 +92,39 @@ button:hover {
 
 .hero {
     background-color: var(--color-hero-bg);
-    padding: 40px 0 32px;
+    padding: 64px 0 96px;
+    border-bottom-left-radius: 80% 80px;
+    border-bottom-right-radius: 80% 80px;
+}
+
+.hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-image {
+    max-width: 45%;
+    height: auto;
+    border-radius: 12px;
+}
+
+@media (max-width: 800px) {
+    .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-image {
+        max-width: 100%;
+    }
 }
 
 .eyebrow {
@@ -104,8 +137,8 @@ button:hover {
 }
 
 .lead {
-    font-size: 1.125rem;
-    margin-bottom: 0;
+    font-size: 1.25rem;
+    margin: 0;
 }
 
 section {
