@@ -8,6 +8,7 @@
     --color-surface: #F4F4F6;
     --color-muted: #5C6470;
     --color-hero-bg: rgb(249, 243, 255);
+    --color-pill-bg: rgb(12, 217, 115);
     --font-main: Inter, Arial, sans-serif;
 }
 
@@ -125,12 +126,22 @@ button:hover {
 }
 
 .eyebrow {
-    color: var(--color-brand);
-    font-size: 0.875rem;
+    margin: 0 0 8px;
+}
+
+.pill {
+    display: inline-block;
+    font-size: 1rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin: 0;
+    letter-spacing: 0.04em;
+    padding: 1px 5px;
+    border-radius: 6px;
+}
+
+.pill-green {
+    background-color: var(--color-pill-bg);
+    color: var(--color-text);
 }
 
 .lead {
