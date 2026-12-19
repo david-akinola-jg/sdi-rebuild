@@ -188,7 +188,7 @@ async function searchCharities(q) {
         data = { error: "Couldn't reach the search service. Please try again later." };
     }
 
-    if (type !== q) { return; };
+    if (chSearch.value.trim() !== q) { return; }
 
     chResults.replaceChildren();
 
