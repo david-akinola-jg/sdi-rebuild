@@ -28,59 +28,129 @@
 
     <main class="container">
         <section>
-            <h2>For fundraisers</h2>
-            <p class="hint">* Required fields</p>
-            <form id="fr-form">
-                <div>
-                    <label for="fr-url">Enter your page URL*</label>
-                    <input type="url" id="fr-url" placeholder="https://www.justgiving.com/page/..." required>
-                </div>
-                <div class="field-row">
-                    <div class="field-currency">
-                        <label for="fr-currency">Currency*</label>
-                        <select id="fr-currency" required>
-                            <option value="GBP">GBP</option>
-                            <option value="USD">USD</option>
-                            <option value="EUR">EUR</option>
-                            <option value="CAD">CAD</option>
-                            <option value="AUD">AUD</option>
-                        </select>
+            <div class="tabs" role="tablist" aria-label="Link type">
+                <button type="button" role="tab" id="tab-fr" aria-selected="true"
+                    aria-controls="panel-fr">Fundraisers</button>
+                <button type="button" role="tab" id="tab-ch" aria-selected="true"
+                    aria-controls="panel-ch">Charities</button>
+            </div>
+
+            <div id="panel-fr" role="tabpanel" aria-labelledby="tab-fr">
+                <h2>For fundraisers</h2>
+                <p class="hint">* Required fields</p>
+                <form id="fr-form">
+                    <div>
+                        <label for="fr-url">Enter your page URL*</label>
+                        <input type="url" id="fr-url" placeholder="https://www.justgiving.com/page/..." required>
                     </div>
-                    <div class="field-amount">
-                        <label for="fr-amount">Choose a donation amount*</label>
-                        <input type="number" id="fr-amount" min="1" step="0.01" required>
+                    <div class="field-row">
+                        <div class="field-currency">
+                            <label for="fr-currency">Currency*</label>
+                            <select id="fr-currency" required>
+                                <option value="GBP">GBP</option>
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="CAD">CAD</option>
+                                <option value="AUD">AUD</option>
+                            </select>
+                        </div>
+                        <div class="field-amount">
+                            <label for="fr-amount">Choose a donation amount*</label>
+                            <input type="number" id="fr-amount" min="1" step="0.01" required>
+                        </div>
                     </div>
-                </div>
 
-                <div>
-                    <label for="fr-message">Enter a message to appear alongside the donation</label>
-                    <div class="textarea-wrap">
-                        <textarea id="fr-message" maxlength="200" aria-describedby="fr-message-count" ...></textarea>
-                        <p id="fr-message-count" class="hint char-count">200</p>
+                    <div>
+                        <label for="fr-message">Enter a message to appear alongside the donation</label>
+                        <div class="textarea-wrap">
+                            <textarea id="fr-message" maxlength="200" aria-describedby="fr-message-count"
+                                ...></textarea>
+                            <p id="fr-message-count" class="hint char-count">200</p>
+                        </div>
                     </div>
-                </div>
 
-                <div>
-                    <label for="fr-exit-url">Set the exit URL</label>
-                    <input type="url" id="fr-exit-url" placeholder="e.g. https://www.mywebsite.com/thankyou">
-                </div>
+                    <div>
+                        <label for="fr-exit-url">Set the exit URL</label>
+                        <input type="url" id="fr-exit-url" placeholder="e.g. https://www.mywebsite.com/thankyou">
+                    </div>
 
-                <div>
-                    <label for="fr-reference">Set a donation reference*</label>
-                    <input type="text" id="fr-reference" maxlength="8" placeholder="e.g. JG90210" required>
-                </div>
+                    <div>
+                        <label for="fr-reference">Set a donation reference*</label>
+                        <input type="text" id="fr-reference" maxlength="8" placeholder="e.g. JG90210" required>
+                    </div>
 
-                <div>
-                    <button type="button" id="fr-generate">Generate your link</button>
-                    <button type="reset" class="btn-secondary">Clear all fields</button>
-                </div>
+                    <div>
+                        <button type="button" id="fr-generate">Generate your link</button>
+                        <button type="reset" class="btn-secondary">Clear all fields</button>
+                    </div>
 
-                <div>
-                    <label for="fr-output">Your donation link</label>
-                    <input type="text" id="fr-output" readonly>
-                    <button type="button" id="fr-copy">Copy</button>
-                </div>
-            </form>
+                    <div>
+                        <label for="fr-output">Your donation link</label>
+                        <input type="text" id="fr-output" readonly>
+                        <button type="button" id="fr-copy">Copy</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="panel-ch" role="tabpanel" aria-labelledby="tab-ch" hidden>
+                <h2>For charities</h2>
+                <p class="hint">* Required fields</p>
+                <form id="ch-form">
+                    <div>
+                        <label for="ch-search">Search for a charity*</label>
+                        <input type="search" id="ch-search" autocomplete="off" placeholder="Start typing a charity name">
+                        <ul id="ch-results"></ul>
+                        <input type="hidden" id="ch-charity-id">
+                    </div>
+                    <div class="field-row">
+                        <div class="field-currency">
+                            <label for="ch-currency">Currency*</label>
+                            <select id="ch-currency" required>
+                                <option value="GBP">GBP</option>
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="CAD">CAD</option>
+                                <option value="AUD">AUD</option>
+                            </select>
+                        </div>
+                        <div class="field-amount">
+                            <label for="ch-amount">Choose a donation amount*</label>
+                            <input type="number" id="ch-amount" min="1" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="ch-message">Enter a message to appear alongside the donation</label>
+                        <div class="textarea-wrap">
+                            <textarea id="ch-message" maxlength="200" aria-describedby="ch-message-count"
+                                ...></textarea>
+                            <p id="ch-message-count" class="hint char-count">200</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="ch-exit-url">Set the exit URL</label>
+                        <input type="url" id="ch-exit-url" placeholder="e.g. https://www.mywebsite.com/thankyou">
+                    </div>
+
+                    <div>
+                        <label for="ch-reference">Set a donation reference*</label>
+                        <input type="text" id="ch-reference" maxlength="8" placeholder="e.g. JG90210" required>
+                    </div>
+
+                    <div>
+                        <button type="button" id="ch-generate">Generate your link</button>
+                        <button type="reset" class="btn-secondary">Clear all fields</button>
+                    </div>
+
+                    <div>
+                        <label for="ch-output">Your donation link</label>
+                        <input type="text" id="ch-output" readonly>
+                        <button type="button" id="ch-copy">Copy</button>
+                    </div>
+                </form>
+
+            </div>
         </section>
     </main>
 </body>
