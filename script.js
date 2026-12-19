@@ -161,11 +161,13 @@ tabCh.addEventListener("click", function () {
 // Charity search
 const chSearch = document.getElementById("ch-search");
 const chResults = document.getElementById("ch-results");
+const chCharityId = document.getElementById("ch-charity-id");
 
 let searchTimer;
 
 chSearch.addEventListener("input", function () {
     clearTimeout(searchTimer);
+    chCharityId.value = "";
     chResults.replaceChildren();
 
     const q = chSearch.value.trim();
@@ -208,7 +210,38 @@ async function searchCharities(q) {
 
     data.charities.forEach(function (charity) {
         const li = document.createElement("li");
-        li.textContent = charity.name;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "charity-option";
+
+        if (charity.logo) {
+            const img = document.createElement("img");
+            img.src = charity.logo;
+            img.alt = "";
+            img.width = 40;
+            img.height = 40;
+            btn.appendChild(img);
+        }
+
+        const name = document.createElement("span");
+        name.className = "charity-name";
+        name.textContent = charity.name;
+        btn.appendChild(name);
+
+        if (charity.subtext) {
+            const subtext = document.createElement("span");
+            subtext.className = "charity-subtext";
+            subtext.textContent = charity.subtext;
+            btn.appendChild(subtext);
+        }
+
+        btn.addEventListener("click", function () {
+            chCharityId.value = charity.id;
+            chSearch.value = charity.name;
+            chResults.replaceChildren();
+        });
+
+        li.appendChild(btn);
         chResults.appendChild(li);
     });
 }
