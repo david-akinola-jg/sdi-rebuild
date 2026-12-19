@@ -1,37 +1,13 @@
 console.log("script.js is connected");
 
+const WORKER_URL = "https://sdi-lookup.david-akinola.workers.dev/";
+
 const frGenerate = document.getElementById("fr-generate");
 const frCopy = document.getElementById("fr-copy");
 const frOutput = document.getElementById("fr-output");
 const frMessage = document.getElementById("fr-message");
 const frMessageCount = document.getElementById("fr-message-count");
 const frForm = document.getElementById("fr-form");
-
-const WORKER_URL = "https://sdi-lookup.david-akinola.workers.dev/";
-
-// Tabs
-    const tabFr = document.getElementById("tab-fr");
-    const tabCh = document.getElementById("tab-ch");
-    const panelFr = document.getElementById("panel-fr");
-    const panelCh = document.getElementById("panel-ch");
-
-    function showTab(tabName) {
-      const showFr = tabName === "fr";
-
-      panelFr.hidden = !showFr;
-      panelCh.hidden = showFr;
-
-      tabFr.setAttribute("aria-selected", showFr);
-      tabCh.setAttribute("aria-selected", !showFr);
-    }
-
-    tabFr.addEventListener("click", function () {
-      showTab("fr");
-    });
-
-    tabCh.addEventListener("click", function () {
-      showTab("ch");
-    });
 
 frGenerate.addEventListener("click", async function () {
     const frUrl = document.getElementById("fr-url");
@@ -156,4 +132,73 @@ frMessage.addEventListener("input", function () {
 
 frForm.addEventListener("reset", function () {
     frMessageCount.textContent = frMessage.maxLength;
+});
+
+// Tabs
+const tabFr = document.getElementById("tab-fr");
+const tabCh = document.getElementById("tab-ch");
+const panelFr = document.getElementById("panel-fr");
+const panelCh = document.getElementById("panel-ch");
+
+function showTab(tabName) {
+    const showFr = tabName === "fr";
+
+    panelFr.hidden = !showFr;
+    panelCh.hidden = showFr;
+
+    tabFr.setAttribute("aria-selected", showFr);
+    tabCh.setAttribute("aria-selected", !showFr);
+}
+
+tabFr.addEventListener("click", function () {
+    showTab("fr");
+});
+
+tabCh.addEventListener("click", function () {
+    showTab("ch");
+});
+
+// Charity search
+const chSearch = document.getElementById("ch-search");
+const chResults = document.getElementById("ch-results");
+
+chSearch.addEventListener("input", async function () {
+    const q = chSearch.value.trim();
+    chResults.replaceChildren();
+
+    if (q.length < 3) {
+        return;
+    }
+
+    let data;
+    try {
+        const response = await fetch(`${WORKER_URL}?type=charity&q=${encodeURIComponent(q)}`);
+        data = await response.json();
+    } catch (error) {
+        console.log(error);
+        const li = document.createElement("li");
+        li.textContent = "Couldn't reach the search service. Please try again later.";
+        chResults.appendChild(li);
+        return;
+    }
+
+    if (data.error) {
+        const li = document.createElement("li");
+        li.textContent = data.error;
+        chResults.appendChild(li);
+        return;
+    }
+
+    if (data.charities.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "No charities found";
+        chResults.appendChild(li);
+        return;
+    }
+
+    data.charities.forEach(function (charity) {
+        const li = document.createElement("li");
+        li.textContent = charity.name;
+        chResults.appendChild(li);
+    });
 });
