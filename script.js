@@ -162,25 +162,35 @@ tabCh.addEventListener("click", function () {
 const chSearch = document.getElementById("ch-search");
 const chResults = document.getElementById("ch-results");
 
-chSearch.addEventListener("input", async function () {
-    const q = chSearch.value.trim();
+let searchTimer;
+
+chSearch.addEventListener("input", function () {
+    clearTimeout(searchTimer);
     chResults.replaceChildren();
 
+    const q = chSearch.value.trim();
     if (q.length < 3) {
         return;
     }
 
+    searchTimer = setTimeout(function () {
+        searchCharities(q);
+    }, 300);
+});
+
+async function searchCharities(q) {
     let data;
     try {
         const response = await fetch(`${WORKER_URL}?type=charity&q=${encodeURIComponent(q)}`);
         data = await response.json();
     } catch (error) {
         console.log(error);
-        const li = document.createElement("li");
-        li.textContent = "Couldn't reach the search service. Please try again later.";
-        chResults.appendChild(li);
-        return;
+        data = { error: "Couldn't reach the search service. Please try again later." };
     }
+
+    if (type !== q) { return; };
+
+    chResults.replaceChildren();
 
     if (data.error) {
         const li = document.createElement("li");
@@ -201,4 +211,5 @@ chSearch.addEventListener("input", async function () {
         li.textContent = charity.name;
         chResults.appendChild(li);
     });
-});
+}
+
