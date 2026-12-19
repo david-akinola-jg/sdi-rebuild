@@ -9,6 +9,30 @@ const frForm = document.getElementById("fr-form");
 
 const WORKER_URL = "https://sdi-lookup.david-akinola.workers.dev/";
 
+// Tabs
+    const tabFr = document.getElementById("tab-fr");
+    const tabCh = document.getElementById("tab-ch");
+    const panelFr = document.getElementById("panel-fr");
+    const panelCh = document.getElementById("panel-ch");
+
+    function showTab(tabName) {
+      const showFr = tabName === "fr";
+
+      panelFr.hidden = !showFr;
+      panelCh.hidden = showFr;
+
+      tabFr.setAttribute("aria-selected", showFr);
+      tabCh.setAttribute("aria-selected", !showFr);
+    }
+
+    tabFr.addEventListener("click", function () {
+      showTab("fr");
+    });
+
+    tabCh.addEventListener("click", function () {
+      showTab("ch");
+    });
+
 frGenerate.addEventListener("click", async function () {
     const frUrl = document.getElementById("fr-url");
     console.log(frUrl.value);

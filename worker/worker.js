@@ -5,41 +5,41 @@ export default {
     const url = new URL(request.url);
     const type = url.searchParams.get("type");
 
-   // Charity search: ?type=charity&q=...
-if (type === "charity") {
-  const q = url.searchParams.get("q");
+    // Charity search: ?type=charity&q=...
+    if (type === "charity") {
+      const q = url.searchParams.get("q");
 
-  if (!q || q.trim().length < 3) {
-    return Response.json({ error: "Type at least 3 characters" }, { status: 400, headers: corsHeaders });
-  }
+      if (!q || q.trim().length < 3) {
+        return Response.json({ error: "Type at least 3 characters" }, { status: 400, headers: corsHeaders });
+      }
 
-  const searchUrl = `https://api.sky.blackbaud.com/jg/consumer/app/consumer/v1/onesearch/query?q=${encodeURIComponent(q)}&i=charity&limit=5`;
+      const searchUrl = `https://api.sky.blackbaud.com/jg/consumer/app/consumer/v1/onesearch/query?q=${encodeURIComponent(q)}&i=charity&limit=5`;
 
-  const searchResponse = await fetch(searchUrl, {
-    headers: { "Bb-Api-Subscription-Key": env.SKY_KEY }
-  });
+      const searchResponse = await fetch(searchUrl, {
+        headers: { "Bb-Api-Subscription-Key": env.SKY_KEY }
+      });
 
-  if (searchResponse.ok === false) {
-    return Response.json({ error: "Search failed, please try again later" }, { status: searchResponse.status, headers: corsHeaders });
-  }
+      if (searchResponse.ok === false) {
+        return Response.json({ error: "Search failed, please try again later" }, { status: searchResponse.status, headers: corsHeaders });
+      }
 
-  const searchData = await searchResponse.json();
+      const searchData = await searchResponse.json();
 
-  if (searchData.GroupedResults.length === 0) {
-    return Response.json({ charities: [] }, { headers: corsHeaders });
-  }
+      if (searchData.GroupedResults.length === 0) {
+        return Response.json({ charities: [] }, { headers: corsHeaders });
+      }
 
-  const charities = searchData.GroupedResults[0].Results.map(function (charity) {
-    return {
-      id: charity.Id,
-      name: charity.Name,
-      subtext: charity.Subtext,
-      logo: charity.Logo ? "https:" + charity.Logo : null
-    };
-  });
+      const charities = searchData.GroupedResults[0].Results.map(function (charity) {
+        return {
+          id: charity.Id,
+          name: charity.Name,
+          subtext: charity.Subtext,
+          logo: charity.Logo ? "https:" + charity.Logo : null
+        };
+      });
 
-  return Response.json({ charities: charities }, { headers: corsHeaders });
-}
+      return Response.json({ charities: charities }, { headers: corsHeaders });
+    }
 
     const shortName = url.searchParams.get("shortName");
 
