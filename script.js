@@ -162,6 +162,7 @@ tabCh.addEventListener("click", function () {
 const chSearch = document.getElementById("ch-search");
 const chResults = document.getElementById("ch-results");
 const chCharityId = document.getElementById("ch-charity-id");
+const PLACEHOLDER_LOGO = "images/charity-placeholder.svg";
 
 let searchTimer;
 
@@ -216,10 +217,13 @@ async function searchCharities(q) {
 
         if (charity.logo) {
             const img = document.createElement("img");
-            img.src = charity.logo;
+            img.src = charity.logo || PLACEHOLDER_LOGO;
             img.alt = "";
             img.width = 40;
             img.height = 40;
+            img.addEventListener("error", function () {
+                img.src = PLACEHOLDER_LOGO;
+            }, { once: true });
             btn.appendChild(img);
         }
 
@@ -245,4 +249,12 @@ async function searchCharities(q) {
         chResults.appendChild(li);
     });
 }
+
+const chForm = document.getElementById("ch-form");
+
+chForm.addEventListener("reset", function () {
+    clearTimeout(searchTimer);
+    chCharityId.value = "";
+    chResults.replaceChildren();
+});
 

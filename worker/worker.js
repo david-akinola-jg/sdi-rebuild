@@ -29,12 +29,12 @@ if (type === "charity") {
     return Response.json({ charities: [] }, { headers: corsHeaders });
   }
 
-  const charities = searchData.GroupedResults[0].Results.slice(0, 5).map(function (charity) {
+  const charities = searchData.GroupedResults[0].Results.map(function (charity) {
     return {
       id: charity.Id,
       name: charity.Name,
       subtext: charity.Subtext,
-      logo: charity.Logo ? "https:" + charity.Logo : null
+      logo: charity.Logo && !charity.Logo.includes("No_image") ? "https:" + charity.Logo : null
     };
   });
 
