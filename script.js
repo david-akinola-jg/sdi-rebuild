@@ -123,19 +123,23 @@ frGenerate.addEventListener("click", async function () {
     frOutput.value = link;
 });
 
-frCopy.addEventListener("click", function () {
-    if (frOutput.value.startsWith("https://link.justgiving.com/") === false) {
+function copyLink(outputBox, copyButton) {
+    if (outputBox.value.startsWith("https://link.justgiving.com/") === false) {
         alert("Generate a valid link first");
         return;
     }
-    navigator.clipboard.writeText(frOutput.value).then(function () {
-        frCopy.textContent = "Copied!";
+    navigator.clipboard.writeText(outputBox.value).then(function () {
+        copyButton.textContent = "Copied!";
         setTimeout(function () {
-            frCopy.textContent = "Copy";
+            copyButton.textContent = "Copy";
         }, 2000);
     }).catch(function () {
         alert("Couldn't copy. Please select the link and copy it manually.");
     });
+}
+
+frCopy.addEventListener("click", function () {
+    copyLink(frOutput, frCopy);
 });
 
 frMessage.addEventListener("input", function () {
@@ -176,6 +180,11 @@ const chSearch = document.getElementById("ch-search");
 const chResults = document.getElementById("ch-results");
 const chCharityId = document.getElementById("ch-charity-id");
 const PLACEHOLDER_LOGO = "images/charity-placeholder.svg";
+const chGenerate = document.getElementById("ch-generate");
+const chCopy = document.getElementById("ch-copy");
+const chOutput = document.getElementById("ch-output");
+const chMessage = document.getElementById("ch-message");
+const chMessageCount = document.getElementById("ch-message-count");
 
 let searchTimer;
 
@@ -269,5 +278,31 @@ chForm.addEventListener("reset", function () {
     clearTimeout(searchTimer);
     chCharityId.value = "";
     chResults.replaceChildren();
+    chMessageCount.textContent = chMessage.maxLength;
+});
+
+chGenerate.addEventListener("click", function () {
+    if (chCharityId.value === "") {
+        chOutput.value = "Please search for and pick a charity.";
+        return;
+    }
+
+    const fields = readDonationFields("ch");
+    if (fields.error) {
+        chOutput.value = fields.error;
+        return;
+    }
+
+    const link = buildDonationLink(`https://link.justgiving.com/v1/charity/donate/charityId/${chCharityId.value}`, fields);
+    chOutput.value = link;
+});
+
+chCopy.addEventListener("click", function () {
+    copyLink(chOutput, chCopy);
+});
+
+chMessage.addEventListener("input", function () {
+    const remaining = chMessage.maxLength - chMessage.value.length;
+    chMessageCount.textContent = remaining;
 });
 
