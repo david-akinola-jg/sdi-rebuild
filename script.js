@@ -215,17 +215,17 @@ async function searchCharities(q) {
         btn.type = "button";
         btn.className = "charity-option";
 
-        if (charity.logo) {
-            const img = document.createElement("img");
-            img.src = charity.logo || PLACEHOLDER_LOGO;
-            img.alt = "";
-            img.width = 40;
-            img.height = 40;
-            img.addEventListener("error", function () {
-                img.src = PLACEHOLDER_LOGO;
-            }, { once: true });
-            btn.appendChild(img);
-        }
+
+        const img = document.createElement("img");
+        img.src = charity.logo || PLACEHOLDER_LOGO;
+        img.alt = "";
+        img.width = 40;
+        img.height = 40;
+        img.addEventListener("error", function () {
+            img.src = PLACEHOLDER_LOGO;
+        }, { once: true });
+        btn.appendChild(img);
+
 
         const name = document.createElement("span");
         name.className = "charity-name";
