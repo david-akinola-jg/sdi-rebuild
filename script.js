@@ -2,12 +2,53 @@ console.log("script.js is connected");
 
 const WORKER_URL = "https://sdi-lookup.david-akinola.workers.dev/";
 
+const MIN_AMOUNT = 2;
+const MAX_AMOUNT = 100000;
 const frGenerate = document.getElementById("fr-generate");
 const frCopy = document.getElementById("fr-copy");
 const frOutput = document.getElementById("fr-output");
 const frMessage = document.getElementById("fr-message");
 const frMessageCount = document.getElementById("fr-message-count");
 const frForm = document.getElementById("fr-form");
+
+// Shared: read and check the fields both forms have
+function readDonationFields(prefix) {
+    const amountText = document.getElementById(`${prefix}-amount`).value;
+    const amountNumber = Number(amountText);
+    if (amountText === "" || amountNumber < MIN_AMOUNT || amountNumber > MAX_AMOUNT) {
+        return { error: `Please enter an amount between ${MIN_AMOUNT} and ${MAX_AMOUNT}` };
+    }
+
+    const reference = document.getElementById(`${prefix}-reference`).value.trim();
+    if (reference === "") {
+        return { error: "Please enter a donation reference." };
+    }
+
+    return {
+        amount: amountNumber.toFixed(2),
+        currency: document.getElementById(`${prefix}-currency`).value,
+        reference: reference,
+        exitUrl: document.getElementById(`${prefix}-exit-url`).value.trim(),
+        message: document.getElementById(`${prefix}-message`).value.trim()
+    };
+}
+
+// Shared: add the fields to a link's base address
+function buildDonationLink(baseLink, fields) {
+    let link = `${baseLink}?amount=${fields.amount}`;
+    link += `&currency=${fields.currency}`;
+    link += `&reference=${encodeURIComponent(fields.reference)}`;
+
+    if (fields.exitUrl !== "") {
+        link += `&exitUrl=${encodeURIComponent(fields.exitUrl)}`;
+    }
+
+    if (fields.message !== "") {
+        link += `&message=${encodeURIComponent(fields.message)}`;
+    }
+
+    return link;
+}
 
 frGenerate.addEventListener("click", async function () {
     const frUrl = document.getElementById("fr-url");
@@ -49,22 +90,9 @@ frGenerate.addEventListener("click", async function () {
         return;
     }
 
-    const amountText = document.getElementById("fr-amount").value;
-
-    if (amountText === "") {
-        frOutput.value = "Please choose a donation amount.";
-        return;
-    }
-
-    const amount = Number(amountText).toFixed(2);
-    console.log(amount);
-
-    const currency = document.getElementById("fr-currency").value;
-
-    const reference = document.getElementById("fr-reference").value.trim();
-
-    if (reference === "") {
-        frOutput.value = "Please enter a donation reference.";
+    const fields = readDonationFields("fr");
+    if (fields.error) {
+        frOutput.value = fields.error;
         return;
     }
 
@@ -90,22 +118,7 @@ frGenerate.addEventListener("click", async function () {
 
     const pageId = data.pageId;
 
-    let link = `https://link.justgiving.com/v1/fundraisingpage/donate/pageId/${pageId}`;
-    link += `?amount=${amount}`;
-    link += `&currency=${currency}`;
-    link += `&reference=${encodeURIComponent(reference)}`;
-
-    const exitUrl = document.getElementById("fr-exit-url").value.trim();
-
-    if (exitUrl !== "") {
-        link += `&exitUrl=${encodeURIComponent(exitUrl)}`;
-    }
-
-    const message = document.getElementById("fr-message").value.trim();
-
-    if (message !== "") {
-        link += `&message=${encodeURIComponent(message)}`;
-    }
+    const link = buildDonationLink(`https://link.justgiving.com/v1/fundraisingpage/donate/pageId/${pageId}`, fields);
 
     frOutput.value = link;
 });
