@@ -3,7 +3,7 @@
     --color-text: rgb(37, 43, 51);
     --color-secondary-text: rgb(68, 77, 89);
     --color-bg: rgb(255, 255, 255);
-    --color-button: rgb(22, 103, 217);
+    --color-button: rgb(22, 103, 217); 
     --color-button-text: rgb(255, 255, 255);
     --color-border: rgb(229, 229, 229);
     --color-surface: #F4F4F6;
@@ -11,6 +11,11 @@
     --color-hero-bg: rgb(249, 243, 255);
     --color-pill-bg: rgb(12, 217, 115);
     --font-main: Inter, Helvetica, Arial, sans-serif;
+    --color-page-bg: rgb(245, 245, 245);
+    --color-card-border: rgb(229, 229, 229);
+    --color-heading: rgb(68, 77, 89);
+    --color-input-border: rgb(229, 229, 229);
+    --color-cta: rgb(22, 103, 217);
 }
 
 body {
@@ -231,3 +236,42 @@ textarea {
     pointer-events: none;
 }
 
+[hidden] {
+    display: none !important;
+}
+
+.tabs {
+    display: flex;
+    padding: 4px;
+    margin-bottom: 24px;
+    background-color: var(--color-page-bg);
+    border: 1px solid var(--color-card-border);
+    border-radius: 8px;
+    box-shadow: rgba(12, 18, 38, 0.06) 0px 1px 2px inset;
+}
+
+.tabs [role="tab"] {
+    flex: 1;
+    margin: 0;
+    padding: 8px 16px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--color-heading);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+    color: var(--color-button);
+    background-color: #FFFFFF;
+    border-color: var(--color-border);
+}
+
+.tabs [role="tab"]:focus-visible {
+    outline: 2px solid var(--color-button);
+    outline-offset: 2px;
+}
