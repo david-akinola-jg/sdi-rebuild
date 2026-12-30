@@ -41,6 +41,37 @@ if (type === "charity") {
   return Response.json({ charities: charities }, { headers: corsHeaders });
 }
 
+    // Campaign lookup: ?type=campaign&shortName=...
+    if (type === "campaign") {
+      const campaignShortName = url.searchParams.get("shortName");
+
+      if (!campaignShortName) {
+        return Response.json({ error: "Missing campaign short name" }, { status: 400, headers: corsHeaders });
+      }
+
+      const campaignUrl = `https://api.sky.blackbaud.com/jg/consumer/app/consumer/v1/campaign/byshortname/${encodeURIComponent(campaignShortName)}`;
+
+      const campaignResponse = await fetch(campaignUrl, {
+        headers: { "Bb-Api-Subscription-Key": env.SKY_KEY }
+      });
+
+      if (campaignResponse.status === 404) {
+        return Response.json({ error: "Campaign not found" }, { status: 404, headers: corsHeaders });
+      }
+
+      if (campaignResponse.ok === false) {
+        return Response.json({ error: "Lookup failed, please try again later" }, { status: campaignResponse.status, headers: corsHeaders });
+      }
+
+      const campaignData = await campaignResponse.json();
+
+      if (!campaignData.CampaignGuid) {
+        return Response.json({ error: "Campaign not found" }, { status: 404, headers: corsHeaders });
+      }
+
+      return Response.json({ campaignGuid: campaignData.CampaignGuid }, { headers: corsHeaders });
+    }
+
     const shortName = url.searchParams.get("shortName");
 
     if (!type || !shortName) {
