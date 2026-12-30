@@ -5,9 +5,6 @@ const MAX_AMOUNT = 100000;
 const frGenerate = document.getElementById("fr-generate");
 const frCopy = document.getElementById("fr-copy");
 const frOutput = document.getElementById("fr-output");
-const frMessage = document.getElementById("fr-message");
-const frMessageCount = document.getElementById("fr-message-count");
-const frForm = document.getElementById("fr-form");
 
 // Shared: read and check the fields all forms have
 function readDonationFields(prefix) {
@@ -135,15 +132,6 @@ frCopy.addEventListener("click", function () {
     copyLink(frOutput, frCopy);
 });
 
-frMessage.addEventListener("input", function () {
-    const remaining = frMessage.maxLength - frMessage.value.length;
-    frMessageCount.textContent = remaining;
-});
-
-frForm.addEventListener("reset", function () {
-    frMessageCount.textContent = frMessage.maxLength;
-});
-
 // Tabs
 const TAB_NAMES = ["fr", "ch", "cp"];
 
@@ -169,8 +157,6 @@ const PLACEHOLDER_LOGO = "images/charity-placeholder.svg";
 const chGenerate = document.getElementById("ch-generate");
 const chCopy = document.getElementById("ch-copy");
 const chOutput = document.getElementById("ch-output");
-const chMessage = document.getElementById("ch-message");
-const chMessageCount = document.getElementById("ch-message-count");
 
 let searchTimer;
 
@@ -264,7 +250,6 @@ chForm.addEventListener("reset", function () {
     clearTimeout(searchTimer);
     chCharityId.value = "";
     chResults.replaceChildren();
-    chMessageCount.textContent = chMessage.maxLength;
 });
 
 chGenerate.addEventListener("click", function () {
@@ -287,18 +272,10 @@ chCopy.addEventListener("click", function () {
     copyLink(chOutput, chCopy);
 });
 
-chMessage.addEventListener("input", function () {
-    const remaining = chMessage.maxLength - chMessage.value.length;
-    chMessageCount.textContent = remaining;
-});
-
 // Campaigns
 const cpGenerate = document.getElementById("cp-generate");
 const cpCopy = document.getElementById("cp-copy");
 const cpOutput = document.getElementById("cp-output");
-const cpMessage = document.getElementById("cp-message");
-const cpMessageCount = document.getElementById("cp-message-count");
-const cpForm = document.getElementById("cp-form");
 
 cpGenerate.addEventListener("click", async function () {
     let rawUrl = document.getElementById("cp-url").value.trim();
@@ -371,12 +348,33 @@ cpCopy.addEventListener("click", function () {
     copyLink(cpOutput, cpCopy);
 });
 
-cpMessage.addEventListener("input", function () {
-    const remaining = cpMessage.maxLength - cpMessage.value.length;
-    cpMessageCount.textContent = remaining;
-});
+// Shared: message counter (visible number + screen-reader announcement)
+function setupMessageCounter(prefix) {
+    const message = document.getElementById(`${prefix}-message`);
+    const count = document.getElementById(`${prefix}-message-count`);
+    const srStatus = document.getElementById(`${prefix}-message-sr`);
+    const form = document.getElementById(`${prefix}-form`);
+    let srTimer;
 
-cpForm.addEventListener("reset", function () {
-    cpMessageCount.textContent = cpMessage.maxLength;
-});
+    message.addEventListener("input", function () {
+        const remaining = message.maxLength - message.value.length;
+        count.textContent = remaining;
+
+        clearTimeout(srTimer);
+        srTimer = setTimeout(function () {
+            const word = remaining === 1 ? "character" : "characters";
+            srStatus.textContent = `${remaining} ${word} remaining`;
+        }, 1000);
+    });
+
+    form.addEventListener("reset", function () {
+        clearTimeout(srTimer);
+        count.textContent = message.maxLength;
+        srStatus.textContent = `You can enter up to ${message.maxLength} characters.`;
+    });
+}
+
+setupMessageCounter("fr");
+setupMessageCounter("ch");
+setupMessageCounter("cp");
 

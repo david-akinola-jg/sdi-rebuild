@@ -35,7 +35,7 @@
                     aria-controls="panel-fr">Fundraisers</button>
                 <button type="button" role="tab" id="tab-ch" aria-selected="false"
                     aria-controls="panel-ch">Charities</button>
-                    <button type="button" role="tab" id="tab-cp" aria-selected="false"
+                <button type="button" role="tab" id="tab-cp" aria-selected="false"
                     aria-controls="panel-cp">Campaigns</button>
             </div>
 
@@ -66,9 +66,11 @@
                     <div>
                         <label for="fr-message">Enter a message to appear alongside the donation</label>
                         <div class="textarea-wrap">
-                            <textarea id="fr-message" maxlength="200" aria-describedby="fr-message-count"
-                                ...></textarea>
-                            <p id="fr-message-count" class="hint char-count">200</p>
+                            <textarea id="fr-message" maxlength="200" aria-describedby="fr-message-count" ...
+                                aria-describedby="fr-message-sr"></textarea>
+                            <p id="fr-message-count" class="hint char-count" aria-hidden="true">200</p>
+                            <p id="fr-message-sr" class="visually-hidden" aria-live="polite">You can enter up to 200
+                                characters.</p>
                         </div>
                     </div>
 
@@ -125,9 +127,11 @@
                     <div>
                         <label for="ch-message">Enter a message to appear alongside the donation</label>
                         <div class="textarea-wrap">
-                            <textarea id="ch-message" maxlength="200" aria-describedby="ch-message-count"
-                                ...></textarea>
-                            <p id="ch-message-count" class="hint char-count">200</p>
+                            <textarea id="ch-message" maxlength="200" aria-describedby="ch-message-count" ...
+                                aria-describedby="ch-message-sr"></textarea>
+                            <p id="ch-message-count" class="hint char-count" aria-hidden="true">200</p>
+                            <p id="ch-message-sr" class="visually-hidden" aria-live="polite">You can enter up to 200
+                                characters.</p>
                         </div>
                     </div>
 
@@ -181,9 +185,11 @@
                     <div>
                         <label for="cp-message">Enter a message to appear alongside the donation</label>
                         <div class="textarea-wrap">
-                            <textarea id="cp-message" maxlength="200" aria-describedby="cp-message-count"
-                                ...></textarea>
-                            <p id="cp-message-count" class="hint char-count">200</p>
+                            <textarea id="cp-message" maxlength="200" aria-describedby="cp-message-count" ...
+                                aria-describedby="cp-message-sr"></textarea>
+                            <p id="cp-message-count" class="hint char-count" aria-hidden="true">200</p>
+                            <p id="cp-message-sr" class="visually-hidden" aria-live="polite">You can enter up to 200
+                                characters.</p>
                         </div>
                     </div>
 
