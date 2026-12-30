@@ -11,7 +11,7 @@ const frMessage = document.getElementById("fr-message");
 const frMessageCount = document.getElementById("fr-message-count");
 const frForm = document.getElementById("fr-form");
 
-// Shared: read and check the fields both forms have
+// Shared: read and check the fields all forms have
 function readDonationFields(prefix) {
     const amountText = document.getElementById(`${prefix}-amount`).value;
     const amountNumber = Number(amountText);
@@ -297,5 +297,86 @@ chCopy.addEventListener("click", function () {
 chMessage.addEventListener("input", function () {
     const remaining = chMessage.maxLength - chMessage.value.length;
     chMessageCount.textContent = remaining;
+});
+
+// Campaigns
+const cpGenerate = document.getElementById("cp-generate");
+const cpCopy = document.getElementById("cp-copy");
+const cpOutput = document.getElementById("cp-output");
+const cpMessage = document.getElementById("cp-message");
+const cpMessageCount = document.getElementById("cp-message-count");
+const cpForm = document.getElementById("cp-form");
+
+cpGenerate.addEventListener("click", async function () {
+    let rawUrl = document.getElementById("cp-url").value.trim();
+
+    if (rawUrl === "") {
+        cpOutput.value = "Your campaign page URL is required.";
+        return;
+    }
+
+    if (rawUrl.startsWith("http") === false) {
+        rawUrl = "https://" + rawUrl;
+    }
+
+    const parsedUrl = new URL(rawUrl);
+    if (parsedUrl.hostname.endsWith("justgiving.com") === false) {
+        cpOutput.value = "Please enter a JustGiving campaign page URL";
+        return;
+    }
+
+    const parts = parsedUrl.pathname.split("/");
+
+    if (parts[1] !== "campaign") {
+        cpOutput.value = "Please enter a valid campaign page URL";
+        return;
+    }
+
+    const shortName = parts[2];
+
+    if (!shortName) {
+        cpOutput.value = "Please enter the full campaign URL";
+        return;
+    }
+
+    const fields = readDonationFields("cp");
+    if (fields.error) {
+        cpOutput.value = fields.error;
+        return;
+    }
+
+    const lookupUrl = `${WORKER_URL}?type=campaign&shortName=${encodeURIComponent(shortName)}`;
+
+    cpOutput.value = "Looking up campaign...";
+    let data;
+    try {
+        const response = await fetch(lookupUrl);
+        data = await response.json();
+    } catch (error) {
+        console.log(error);
+        cpOutput.value = "Couldn't reach the lookup service. Please try again later.";
+        return;
+    }
+
+    if (data.error) {
+        cpOutput.value = data.error;
+        return;
+    }
+
+    const link = buildDonationLink(`https://link.justgiving.com/v1/campaign/donate/campaignGuid/${data.campaignGuid}`, fields);
+    cpOutput.value = link;
+});
+
+cpCopy.addEventListener("click", function () {
+    copyLink(cpOutput, cpCopy);
+});
+
+cpMessage.addEventListener("input", function () {
+    const remaining = cpMessage.maxLength - cpMessage.value.length;
+    cpMessageCount.textContent = remaining;
+});
+
+cpForm.addEventListener("reset", function () {
+    cpMessageCount.textContent = cpMessage.maxLength;
 });
 
