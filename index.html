@@ -28,7 +28,9 @@
 
     <main class="container">
         <section>
-            <div class="tabs" role="tablist" aria-label="Link type">
+            <h2 class="card-heading">Create a donation link</h2>
+            <p class="field-label" id="tabs-label">Choose your page type</p>
+            <div class="tabs" role="tablist" aria-label="Link type" aria-labelledby="tabs-label">
                 <button type="button" role="tab" id="tab-fr" aria-selected="true"
                     aria-controls="panel-fr">Fundraisers</button>
                 <button type="button" role="tab" id="tab-ch" aria-selected="false"
@@ -36,7 +38,6 @@
             </div>
 
             <div id="panel-fr" role="tabpanel" aria-labelledby="tab-fr">
-                <h2>For fundraisers</h2>
                 <p class="hint">* Required fields</p>
                 <form id="fr-form">
                     <div>
@@ -93,12 +94,12 @@
             </div>
 
             <div id="panel-ch" role="tabpanel" aria-labelledby="tab-ch" hidden>
-                <h2>For charities</h2>
                 <p class="hint">* Required fields</p>
                 <form id="ch-form">
                     <div>
                         <label for="ch-search">Search for a charity*</label>
-                        <input type="search" id="ch-search" autocomplete="off" placeholder="Start typing a charity name">
+                        <input type="search" id="ch-search" autocomplete="off"
+                            placeholder="Start typing a charity name">
                         <ul id="ch-results"></ul>
                         <input type="hidden" id="ch-charity-id">
                     </div>
