@@ -46,20 +46,22 @@
                         <label for="fr-url">Enter your page URL*</label>
                         <input type="url" id="fr-url" placeholder="https://www.justgiving.com/page/..." required>
                     </div>
-                    <div class="field-row">
-                        <div class="field-currency">
-                            <label for="fr-currency">Currency*</label>
-                            <select id="fr-currency" required>
-                                <option value="GBP">GBP</option>
-                                <option value="USD">USD</option>
-                                <option value="EUR">EUR</option>
-                                <option value="CAD">CAD</option>
-                                <option value="AUD">AUD</option>
-                            </select>
-                        </div>
-                        <div class="field-amount">
-                            <label for="fr-amount">Choose a donation amount*</label>
-                            <input type="number" id="fr-amount" min="1" step="0.01" required>
+                    <div>
+                        <label for="fr-amount">Choose a donation amount*</label>
+                        <div class="amount-group">
+                            <div class="amount-currency">
+                                <span class="currency-symbol" id="fr-currency-symbol" aria-hidden="true">£</span>
+                                <label for="fr-currency" class="visually-hidden">Currency</label>
+                                <select id="fr-currency" class="currency-select" required>
+                                    <option value="GBP">GBP</option>
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="CAD">CAD</option>
+                                    <option value="AUD">AUD</option>
+                                </select>
+                            </div>
+                            <input type="number" id="fr-amount" class="amount-input" min="2" max="100000" step="0.01"
+                                inputmode="decimal" required>
                         </div>
                     </div>
 
@@ -106,20 +108,22 @@
                         <ul id="ch-results"></ul>
                         <input type="hidden" id="ch-charity-id">
                     </div>
-                    <div class="field-row">
-                        <div class="field-currency">
-                            <label for="ch-currency">Currency*</label>
-                            <select id="ch-currency" required>
-                                <option value="GBP">GBP</option>
-                                <option value="USD">USD</option>
-                                <option value="EUR">EUR</option>
-                                <option value="CAD">CAD</option>
-                                <option value="AUD">AUD</option>
-                            </select>
-                        </div>
-                        <div class="field-amount">
-                            <label for="ch-amount">Choose a donation amount*</label>
-                            <input type="number" id="ch-amount" min="1" step="0.01" required>
+                    <div>
+                        <label for="ch-amount">Choose a donation amount*</label>
+                        <div class="amount-group">
+                            <div class="amount-currency">
+                                <span class="currency-symbol" id="ch-currency-symbol" aria-hidden="true">£</span>
+                                <label for="ch-currency" class="visually-hidden">Currency</label>
+                                <select id="ch-currency" class="currency-select" required>
+                                    <option value="GBP">GBP</option>
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="CAD">CAD</option>
+                                    <option value="AUD">AUD</option>
+                                </select>
+                            </div>
+                            <input type="number" id="ch-amount" class="amount-input" min="2" max="100000" step="0.01"
+                                inputmode="decimal" required>
                         </div>
                     </div>
 
@@ -163,20 +167,22 @@
                         <label for="cp-url">Enter your campaign page URL*</label>
                         <input type="url" id="cp-url" placeholder="https://www.justgiving.com/campaign/..." required>
                     </div>
-                    <div class="field-row">
-                        <div class="field-currency">
-                            <label for="cp-currency">Currency*</label>
-                            <select id="cp-currency" required>
-                                <option value="GBP">GBP</option>
-                                <option value="USD">USD</option>
-                                <option value="EUR">EUR</option>
-                                <option value="CAD">CAD</option>
-                                <option value="AUD">AUD</option>
-                            </select>
-                        </div>
-                        <div class="field-amount">
-                            <label for="cp-amount">Choose a donation amount*</label>
-                            <input type="number" id="cp-amount" min="1" step="0.01" required>
+                    <div>
+                        <label for="cp-amount">Choose a donation amount*</label>
+                        <div class="amount-group">
+                            <div class="amount-currency">
+                                <span class="currency-symbol" id="cp-currency-symbol" aria-hidden="true">£</span>
+                                <label for="cp-currency" class="visually-hidden">Currency</label>
+                                <select id="cp-currency" class="currency-select" required>
+                                    <option value="GBP">GBP</option>
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="CAD">CAD</option>
+                                    <option value="AUD">AUD</option>
+                                </select>
+                            </div>
+                            <input type="number" id="cp-amount" class="amount-input" min="2" max="100000" step="0.01"
+                                inputmode="decimal" required>
                         </div>
                     </div>
 

@@ -378,3 +378,34 @@ setupMessageCounter("fr");
 setupMessageCounter("ch");
 setupMessageCounter("cp");
 
+// Currency symbol
+const CURRENCY_SYMBOLS = {
+    GBP: "£",
+    USD: "$",
+    EUR: "€",
+    CAD: "$",
+    AUD: "$",
+};
+
+function setupCurrencySymbol(prefix) {
+    const currencySelect = document.getElementById(`${prefix}-currency`);
+    const currencySymbol = document.getElementById(`${prefix}-currency-symbol`);
+    const form = document.getElementById(`${prefix}-form`);
+
+    // Match the symbol to what dropdown shows when the page loads
+    currencySymbol.textContent = CURRENCY_SYMBOLS[currencySelect.value];
+
+    currencySelect.addEventListener("change", function () {
+        currencySymbol.textContent = CURRENCY_SYMBOLS[currencySelect.value];
+    });
+
+    // "reset" runs BEFORE fields are cleared, so set default directly
+    form.addEventListener("reset", function () {
+        currencySymbol.textContent = CURRENCY_SYMBOLS.GBP;
+    });
+}
+
+setupCurrencySymbol("fr");
+setupCurrencySymbol("ch");
+setupCurrencySymbol("cp");
+
