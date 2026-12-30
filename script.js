@@ -152,27 +152,20 @@ frForm.addEventListener("reset", function () {
 });
 
 // Tabs
-const tabFr = document.getElementById("tab-fr");
-const tabCh = document.getElementById("tab-ch");
-const panelFr = document.getElementById("panel-fr");
-const panelCh = document.getElementById("panel-ch");
+const TAB_NAMES = ["fr", "ch", "cp"];
 
 function showTab(tabName) {
-    const showFr = tabName === "fr";
-
-    panelFr.hidden = !showFr;
-    panelCh.hidden = showFr;
-
-    tabFr.setAttribute("aria-selected", showFr);
-    tabCh.setAttribute("aria-selected", !showFr);
+    TAB_NAMES.forEach(function (name) {
+        const isSelected = name === tabName;
+        document.getElementById(`panel-${name}`).hidden = !isSelected;
+        document.getElementById(`tab-${name}`).setAttribute("aria-selected", isSelected);
+    });
 }
 
-tabFr.addEventListener("click", function () {
-    showTab("fr");
-});
-
-tabCh.addEventListener("click", function () {
-    showTab("ch");
+TAB_NAMES.forEach(function (name) {
+    document.getElementById(`tab-${name}`).addEventListener("click", function () {
+        showTab(name);
+    });
 });
 
 // Charity search
