@@ -1,5 +1,3 @@
-console.log("script.js is connected");
-
 const WORKER_URL = "https://sdi-lookup.david-akinola.workers.dev/";
 
 const MIN_AMOUNT = 2;
@@ -51,10 +49,7 @@ function buildDonationLink(baseLink, fields) {
 }
 
 frGenerate.addEventListener("click", async function () {
-    const frUrl = document.getElementById("fr-url");
-    console.log(frUrl.value);
-
-    let rawUrl = frUrl.value.trim();
+    let rawUrl = document.getElementById("fr-url").value.trim();
 
     if (rawUrl === "") {
         frOutput.value = "Your page URL is required.";
@@ -65,28 +60,31 @@ frGenerate.addEventListener("click", async function () {
         rawUrl = "https://" + rawUrl;
     }
 
-    const parsedUrl = new URL(rawUrl);
-    if (parsedUrl.hostname.endsWith("justgiving.com") === false) {
-        frOutput.value = "Please enter a JustGiving page URL";
+    let parsedUrl;
+    try {
+        parsedUrl = new URL(rawUrl);
+    } catch (error) {
+        frOutput.value = "Please enter a valid URL";
         return;
     }
-    console.log(parsedUrl.pathname);
+
+    if (parsedUrl.hostname.endsWith("justgiving.com") === false) {
+        frOutput.value = "Please enter a JustGiving fundraising page URL";
+        return;
+    }
 
     const parts = parsedUrl.pathname.split("/");
-    console.log(parts);
 
     const pageType = parts[1];
-    console.log(pageType);
     if (pageType !== "fundraising" && pageType !== "page") {
         frOutput.value = "Please enter a valid fundraising page URL";
         return;
     }
 
     const shortName = parts[2];
-    console.log(shortName);
 
     if (!shortName) {
-        frOutput.value = "Please enter the full page URL, including the page name";
+        frOutput.value = "Please enter the full fundraising page URL";
         return;
     }
 
@@ -97,7 +95,6 @@ frGenerate.addEventListener("click", async function () {
     }
 
     const lookupUrl = `${WORKER_URL}?type=${pageType}&shortName=${encodeURIComponent(shortName)}`;
-    console.log(lookupUrl);
 
     frOutput.value = "Looking up page...";
     let data;
@@ -109,17 +106,13 @@ frGenerate.addEventListener("click", async function () {
         frOutput.value = "Couldn't reach the lookup service. Please try again later.";
         return;
     }
-    console.log(data);
 
     if (data.error) {
         frOutput.value = data.error;
         return;
     }
 
-    const pageId = data.pageId;
-
-    const link = buildDonationLink(`https://link.justgiving.com/v1/fundraisingpage/donate/pageId/${pageId}`, fields);
-
+    const link = buildDonationLink(`https://link.justgiving.com/v1/fundraisingpage/donate/pageId/${data.pageId}`, fields);
     frOutput.value = link;
 });
 
@@ -319,7 +312,14 @@ cpGenerate.addEventListener("click", async function () {
         rawUrl = "https://" + rawUrl;
     }
 
-    const parsedUrl = new URL(rawUrl);
+    let parsedUrl;
+    try {
+        parsedUrl = new URL(rawUrl);
+    } catch (error) {
+        cpOutput.value = "Please enter a valid URL";
+        return;
+    }
+
     if (parsedUrl.hostname.endsWith("justgiving.com") === false) {
         cpOutput.value = "Please enter a JustGiving campaign page URL";
         return;
